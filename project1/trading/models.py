@@ -25,7 +25,7 @@ class PriceData(models.Model):
 
 class MomentumScore(models.Model):
     stock = models.ForeignKey(Stock, on_delete=models.CASCADE, related_name='momentum_scores')
-    calculation_date = models.DateField(db_index=True)
+    calculation_date = models.DateField(db_index=True,null=True)
     momentum_score = models.DecimalField(max_digits=10, decimal_places=6)
     rank = models.IntegerField(null=True, blank=True)
     quintile = models.IntegerField(null=True, blank=True)
